@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amada Dayana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* Fuentes */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+            background-color: black;
+        }
+
+        /* Escena principal */
+        #escena {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            transition: background-color 1s ease-out;
+        }
+
+        /* Fondo de Gerberas */
+        #fondo-gerberas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://th.bing.com/th/id/OIP.bOYJVdb9098nCzf8kr5QLAHaHa?w=195&h=196&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3');
+            background-size: 250px;
+            background-repeat: repeat;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Corazón LED */
+        #corazon-led {
+            width: 200px;
+            height: 200px;
+            background-color: #ff0000;
+            position: absolute;
+            transform: rotate(-45deg) scale(0);
+            box-shadow: 0 0 30px #ff0000, 0 0 100px #ff0000;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+        #corazon-led::before, #corazon-led::after {
+            content: "";
+            width: 200px;
+            height: 200px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            position: absolute;
+        }
+        #corazon-led::before { top: -100px; left: 0; }
+        #corazon-led::after { left: 100px; top: 0; }
+
+    
+
+        /* Posiciones de los puntos LED */
+        .led-dot:nth-child(1) { top: 75px; left: 45px; }
+        .led-dot:nth-child(2) { top: 60px; left: 75px; }
+        .led-dot:nth-child(3) { top: 45px; left: 105px; }
+        .led-dot:nth-child(4) { top: 60px; left: 135px; }
+        .led-dot:nth-child(5) { top: 75px; left: 165px; }
+        .led-dot:nth-child(6) { top: 100px; left: 30px; }
+        .led-dot:nth-child(7) { top: 85px; left: 60px; }
+        .led-dot:nth-child(8) { top: 70px; left: 90px; }
+        .led-dot:nth-child(9) { top: 85px; left: 120px; }
+        .led-dot:nth-child(10) { top: 100px; left: 150px; }
+        .led-dot:nth-child(11) { top: 125px; left: 15px; }
+        .led-dot:nth-child(12) { top: 110px; left: 45px; }
+        .led-dot:nth-child(13) { top: 95px; left: 75px; }
+        .led-dot:nth-child(14) { top: 110px; left: 105px; }
+        .led-dot:nth-child(15) { top: 125px; left: 135px; }
+        .led-dot:nth-child(16) { top: 150px; left: 0px; }
+        .led-dot:nth-child(17) { top: 135px; left: 30px; }
+        .led-dot:nth-child(18) { top: 120px; left: 60px; }
+        .led-dot:nth-child(19) { top: 135px; left: 90px; }
+        .led-dot:nth-child(20) { top: 150px; left: 120px; }
+
+        /* Contacto de luz */
+        #contacto {
+            position: absolute;
+            right: 25%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 100px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            border: 3px solid #ccc;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+            box-sizing: border-box;
+            z-index: 20;
+            transition: opacity 0.5s ease; /* Transición añadida */
+        }
+        .agujero {
+            width: 25px;
+            height: 25px;
+            background-color: #333;
+            border-radius: 50%;
+            border: 2px solid #555;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        /* Enchufe */
+        #enchufe {
+            position: absolute;
+            right: calc(25% + 150px);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70px;
+            height: 45px;
+            background-color: #fff;
+            border-radius: 6px;
+            border: 2px solid #aaa;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            cursor: grab;
+            z-index: 30;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            touch-action: none;
+            transition: opacity 0.5s ease;
+        }
+        #enchufe::before, #enchufe::after {
+            content: "";
+            width: 8px;
+            height: 25px;
+            background-color: #888;
+            border-radius: 2px;
+            box-shadow: inset 0 0 3px rgba(0,0,0,0.3);
+        }
+        #cable {
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 5px;
+            background-color: #ccc;
+            border-radius: 2px;
+            z-index: 29;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Mensajes */
+        #mensaje1 {
+            position: absolute;
+            top: 15%;
+            color: white;
+            font-size: 3.5rem;
+            text-align: center;
+            width: 100%;
+            opacity: 0;
+            z-index: 15;
+            text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4;
+            transition: opacity 1s ease-in;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Botón de explosión */
+        #btn-explotar {
+            position: absolute;
+            bottom: 10%;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            z-index: 40;
+            box-shadow: 0 0 25px #ff69b4, 0 0 50px rgba(255,105,180,0.7);
+            transition: transform 0.2s ease-in-out;
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Splash final */
+        #splash {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #ff69b4 0%, #ff1493 100%);
+            display: none;
+            z-index: 50;
+            justify-content: center;
+            align-items: center;
+            background-image: url('https://www.transparentpng.com/download/heart/red-heart-high-quality-png-15.png');
+            background-size: 60px;
+            background-repeat: repeat;
+            animation: fadeInSplash 0.8s forwards;
+            box-shadow: inset 0 0 100px rgba(255,20,147,0.8);
+        }
+
+        #mensaje-final {
+            position: absolute;
+            color: white;
+            font-size: 6rem;
+            text-align: center;
+            text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            font-family: 'Pacifico', cursive;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(-45deg) translate(2px, 2px); }
+            25% { transform: rotate(-45deg) translate(-2px, -2px); }
+            50% { transform: rotate(-45deg) translate(2px, -2px); }
+            75% { transform: rotate(-45deg) translate(-2px, 2px); }
+            100% { transform: rotate(-45deg) translate(2px, 2px); }
+        }
+        @keyframes fadeInSplash {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="escena">
+        <div id="fondo-gerberas"></div>
+        <div id="mensaje1">Amo ser tu novio</div>
+
+        <div id="corazon-led">
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+            <div class="led-dot" style="transform: rotate(45deg);"></div><div class="led-dot" style="transform: rotate(45deg);"></div>
+        </div>
+
+        <div id="contacto">
+            <div class="agujero"></div>
+            <div class="agujero"></div>
+        </div>
+
+        <div id="enchufe">
+            <div id="cable"></div>
+        </div>
+
+        <button id="btn-explotar">CLICK AQUÍ</button>
+    </div>
+
+    <div id="splash">
+        <div id="mensaje-final">Te amo Dayana
+            Gracias por formar parte de mi vida
+            Mua
+        </div>
+    </div>
+
+    <script>
+        const enchufe = document.getElementById('enchufe');
+        const cable = document.getElementById('cable');
+        const contacto = document.getElementById('contacto');
+        const corazon = document.getElementById('corazon-led');
+        const ledDots = document.querySelectorAll('.led-dot');
+        const fondoGerberas = document.getElementById('fondo-gerberas');
+        const mensaje1 = document.getElementById('mensaje1');
+        const btnExplotar = document.getElementById('btn-explotar');
+        const splash = document.getElementById('splash');
+        const mensajeFinal = document.getElementById('mensaje-final');
+        const escena = document.getElementById('escena');
+
+        let isDragging = false;
+        let isConnected = false;
+        let currentX, currentY, initialX, initialY, xOffset = 0, yOffset = 0;
+
+        enchufe.addEventListener('mousedown', dragStart);
+        document.addEventListener('mouseup', dragEnd);
+        document.addEventListener('mousemove', drag);
+        enchufe.addEventListener('touchstart', dragStart);
+        document.addEventListener('touchend', dragEnd);
+        document.addEventListener('touchmove', drag);
+
+        function dragStart(e) {
+            if (isConnected) return;
+            const clientX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
+            initialX = clientX - xOffset;
+            initialY = clientY - yOffset;
+            isDragging = true;
+            enchufe.style.cursor = 'grabbing';
+        }
+
+        function dragEnd() { isDragging = false; enchufe.style.cursor = 'grab'; }
+
+        function drag(e) {
+            if (!isDragging || isConnected) return;
+            const clientX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
+            currentX = clientX - initialX;
+            currentY = clientY - initialY;
+            xOffset = currentX;
+            yOffset = currentY;
+            enchufe.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+            const enchufeRect = enchufe.getBoundingClientRect();
+            const contactoRect = contacto.getBoundingClientRect();
+            const sceneRect = escena.getBoundingClientRect();
+
+            const enchufeConnectX = enchufeRect.right;
+            const enchufeConnectY = enchufeRect.top + enchufeRect.height / 2;
+            const contactoConnectX = contactoRect.left;
+            const contactoConnectY = contactoRect.top + contactoRect.height / 2;
+
+            const dist = Math.sqrt(Math.pow(contactoConnectX - enchufeConnectX, 2) + Math.pow(contactoConnectY - enchufeConnectY, 2));
+            const angle = Math.atan2(contactoConnectY - enchufeConnectY, contactoConnectX - enchufeConnectX) * 180 / Math.PI;
+
+            cable.style.width = dist + 'px';
+            cable.style.transform = `translateY(-50%) rotate(${angle}deg)`;
+            cable.style.left = (enchufeConnectX - sceneRect.left) + 'px';
+            cable.style.top = (enchufeConnectY - sceneRect.top) + 'px';
+
+            if (checkCollision(enchufeRect, contactoRect)) conectar();
+        }
+
+        function checkCollision(rect1, rect2) {
+            const margin = 20;
+            return rect1.left < rect2.right - margin && rect1.right > rect2.left + margin &&
+                   rect1.top < rect2.bottom - margin && rect1.bottom > rect2.top + margin;
+        }
+
+        function conectar() {
+            if (isConnected) return;
+            isConnected = true;
+            isDragging = false;
+            const contactoRect = contacto.getBoundingClientRect();
+            const enchufeRect = enchufe.getBoundingClientRect();
+            const sceneRect = escena.getBoundingClientRect();
+
+            const targetX = (contactoRect.left - sceneRect.left) - (enchufeRect.width * 0.7);
+            const targetY = (contactoRect.top - sceneRect.top) + (contactoRect.height / 2) - (enchufeRect.height / 2);
+
+            enchufe.style.transition = 'transform 0.3s ease-out';
+            enchufe.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+            cable.style.transition = 'width 0.3s ease-out, transform 0.3s ease-out, left 0.3s ease-out, top 0.3s ease-out';
+            cable.style.width = '20px';
+
+            setTimeout(() => {
+                // Al conectar, ocultamos visualmente pero mantenemos el contacto con brillo
+                enchufe.style.opacity = '0';
+                cable.style.opacity = '0';
+                enchufe.style.pointerEvents = 'none';
+                contacto.style.boxShadow = '0 0 20px #ff69b4, 0 0 40px #ffb7ce';
+                
+                corazon.style.transform = 'rotate(-45deg) scale(1.2)';
+                fondoGerberas.style.opacity = '1';
+                mensaje1.style.opacity = '1';
+
+                ledDots.forEach((dot, index) => {
+                    setTimeout(() => { dot.style.opacity = '1'; }, index * 50);
+                });
+
+                setTimeout(() => {
+                    corazon.style.transform = 'rotate(-45deg) scale(1)';
+                    btnExplotar.style.display = 'block';
+                    setTimeout(() => { btnExplotar.style.opacity = '1'; }, 100);
+                }, 800);
+            }, 300);
+        }
+
+        btnExplotar.onclick = function() {
+            btnExplotar.style.display = 'none';
+            corazon.style.animation = 'shake 0.1s infinite';
+            corazon.style.boxShadow = '0 0 50px red, 0 0 150px pink';
+
+            // --- MODIFICACIÓN AQUÍ: Desaparecer el contacto al iniciar la explosión ---
+            contacto.style.opacity = '0'; 
+
+            setTimeout(() => {
+                corazon.style.display = 'none';
+                fondoGerberas.style.opacity = '0';
+                mensaje1.style.opacity = '0';
+                splash.style.display = 'flex';
+                mensajeFinal.style.opacity = '1';
+                
+                // Aseguramos que el contacto ya no esté en el DOM o sea totalmente invisible
+                contacto.style.display = 'none';
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
